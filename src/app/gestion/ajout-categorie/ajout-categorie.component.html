@@ -1,0 +1,99 @@
+<div class="card">
+    <div class="card-body">
+
+        <h5 class="card-title">Liste des collaborateurs</h5>
+
+        <!-- <h5 class="mt-5">Liste des collaborateurs :</h5> -->
+
+        <table class="table table-striped container">
+            <thead>
+                <tr>
+                    <th style="width: 30%;" >Nom & Prenom</th>
+                    <th style="width: 30%;">Matricule</th>
+
+                    <th style="width: 30%;" >Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- -->
+                <tr *ngFor="let c of Collab ;let i = index" >
+                    <td>{{c.NomPrenom}}</td>
+                    <td>{{c.Matricule}}</td>
+                   
+                    <td> <button class="btn btn-info" (click)="getdetails(c.Matricule,c.NomPrenom)" > Voir details </button> </td>
+                </tr>
+          
+            </tbody>
+        </table>
+       
+<br>
+<div *ngIf="show"> 
+    <div class="row">
+        <div class="col-2 ">
+            <h5 style="  color: #17a2b8;"> {{Nom}}</h5>
+    
+        </div>
+    </div>
+            <div class="row">
+    
+    
+                <div class="col-2 ">
+                    <div class=" col-2" style="text-align: initial;" class="font-weight-bold TitleMobile">
+                        Date<span style="color: red;">*</span></div>
+    
+                    <input class="form-control py-2 search" type="date" id="dateJour" value={{Date1}}  min={{min}} >
+                    <!-- <input class="form-control py-2 search" [(ngModel)]="selectedDate" type="date" > -->
+
+                    
+                </div>
+    
+    
+    
+                <div class="col-5 " style="    text-align: start;     margin-top: 1.5%;">
+                    <button (click)="chercher()" class="btn btn-outline-primary">
+                        Chercher
+                    </button>
+                </div>
+    
+            </div>
+    
+            <br>
+            <ngx-spinner bdColor="rgba(51, 51, 51, 0.8)" size="default" type="ball-spin-clockwise">  
+              <!-- <img src="../../assets/images/loader.gif"> -->
+              </ngx-spinner> 
+            <div>
+                <table class="table table-bordered ">
+                    <thead style="border-bottom: hidden;">
+                        <tr style="BACKGROUND:#0b5ed7; color: white">
+                            <th scope="col">Immeuble</th>
+                            <th scope="col">Tourniquet</th>
+                            <th scope="col">Sens</th>
+                            <th scope="col">Heure</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngFor="let pointage of transactions;let i=index">
+                        <tr >
+    
+                            <td>{{pointage.department}}</td>
+                            <td>{{pointage.subdepartment}}</td>
+                            <td>{{pointage.sens}}</td>
+                            <td>{{pointage.time.substring(9,17)}}</td>
+    
+    
+                        </tr>
+    
+    
+    
+                    </tbody>
+                </table>
+    
+            </div>
+</div>
+
+
+
+
+    </div>
+</div>
+
+
